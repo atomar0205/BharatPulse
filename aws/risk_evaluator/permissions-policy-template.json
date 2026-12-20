@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListProcessedBharatPulseData",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::bharatpulse-dehradun-data",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": [
+            "bharatpulse/processed/dataset=weather/*",
+            "bharatpulse/processed/dataset=air_quality/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadProcessedBharatPulseData",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::bharatpulse-dehradun-data/bharatpulse/processed/dataset=weather/*",
+        "arn:aws:s3:::bharatpulse-dehradun-data/bharatpulse/processed/dataset=air_quality/*"
+      ]
+    },
+    {
+      "Sid": "WriteBharatPulseAssessments",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::bharatpulse-dehradun-data/bharatpulse/curated/assessments/*"
+    },
+    {
+      "Sid": "QueryBharatPulseIncidentReports",
+      "Effect": "Allow",
+      "Action": "dynamodb:Query",
+      "Resource": "arn:aws:dynamodb:ap-south-1:REPLACE_WITH_YOUR_AWS_ACCOUNT_ID:table/bharatpulse-incidents"
+    }
+  ]
+}
